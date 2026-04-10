@@ -34,4 +34,4 @@ def reset_orders(db: Session):
 
     db.commit()
 
-    return True
+    return db.query(Order).all()

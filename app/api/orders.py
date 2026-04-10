@@ -23,5 +23,5 @@ def accept_order(order_id: int, driver_id: int, db: Session = Depends(get_db)):
     return order
 
 @router.post("/reset")
-def reset():
-    return order_service.reset_orders()
+def reset(db: Session = Depends(get_db)):
+    return order_service.reset_orders(db)
