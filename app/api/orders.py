@@ -21,3 +21,7 @@ def accept_order(order_id: int, driver_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Order not found")
 
     return order
+
+@router.post("/reset")
+def reset():
+    return order_service.reset_orders()

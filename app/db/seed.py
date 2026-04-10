@@ -7,9 +7,9 @@ def seed():
 
     if db.query(Order).count() == 0:
         db.add_all([
-            Order(address="Moscow, Lenina 1"),
-            Order(address="SPB, Nevsky 10"),
-            Order(address="Kazan, Bauman 5"),
+            Order(address="Москва, Ленина 1"),
+            Order(address="СПб, Невский 10"),
+            Order(address="Казань, Баумана 5"),
         ])
         db.commit()
 

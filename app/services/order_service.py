@@ -22,3 +22,16 @@ def accept_order(db: Session, order_id: int, driver_id: int):
     db.refresh(order)
 
     return order
+
+def reset_orders(db: Session):
+    db.query(Order).delete()
+
+    db.add_all([
+        Order(address="Moscow"),
+        Order(address="SPB"),
+        Order(address="Kazan"),
+    ])
+
+    db.commit()
+
+    return True
